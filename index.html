@@ -38,6 +38,24 @@
         <section id="catalogo" class="catalog">
             <h2>Nuestros libros</h2>
             <p>Encuentra tu próxima historia favorita.</p>
+            
+            <div class="catalog-filters">
+
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Buscar por título o autor..."
+                >
+
+                <select id="category-filter">
+                    <option value="all">Todas las categorías</option>
+                    <option value="Fantasía">Fantasía</option>
+                    <option value="Romance">Romance</option>
+                    <option value="Misterio">Misterio</option>
+                </select>
+
+            </div>
+
 
             <div id="book-list" class="book-grid">
                 <!-- Aquí aparecerán los libros con JavaScript -->

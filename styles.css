@@ -1,1 +1,303 @@
+/* =================================
+   GOOD LIGHT BOOKS - PALETA DE COLORES
+================================= */
 
+:root {
+    --espresso: #663D2D;
+    --orange: #FF752E;
+    --mustard: #DBC158;
+    --peach: #FEE6D2;
+    --cream: #FFFDF8;
+}
+
+
+/* =================================
+   CONFIGURACION GENERAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--cream);
+    color: var(--espresso);
+    font-family: Arial, sans-serif;
+}
+
+
+/* =================================
+   ENCABEZADO Y NAVEGACIÓN
+================================= */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background-color: var(--cream);
+    border-bottom: 1px solid var(--peach);
+}
+
+header h1 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    color: var(--espresso);
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--espresso);
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--orange);
+}
+
+
+/* =================================
+   PORTADA PRINCIPAL
+================================= */
+
+.hero {
+    min-height: 450px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    background-color: var(--cream);
+}
+
+.hero h2 {
+    font-family: Georgia, serif;
+    font-size: 55px;
+    color: var(--espresso);
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 500px;
+    margin-bottom: 30px;
+    color: var(--espresso);
+}
+
+
+/* =================================
+   BOTONES
+================================= */
+
+.button {
+    display: inline-block;
+    background-color: var(--espresso);
+    color: var(--cream);
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+.button:hover {
+    background-color: var(--orange);
+    color: var(--cream);
+    transform: translateY(-3px);
+}
+
+
+/* =================================
+   CATÁLOGO DE LIBROS
+================================= */
+
+.catalog {
+    padding: 80px 8%;
+    text-align: center;
+    background-color: var(--peach);
+}
+
+.catalog h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    color: var(--espresso);
+    margin-bottom: 15px;
+}
+
+.catalog > p {
+    margin-bottom: 35px;
+    color: var(--espresso);
+}
+
+
+/* CONTENEDOR DE TARJETAS */
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(200px, 1fr)
+    );
+    gap: 25px;
+}
+
+
+/* =================================
+   SECCIÓN NUESTRA HISTORIA
+================================= */
+
+#nosotros {
+    padding: 90px 15%;
+    text-align: center;
+    line-height: 1.8;
+    background-color: var(--cream);
+}
+
+#nosotros h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    color: var(--espresso);
+    margin-bottom: 20px;
+}
+
+#nosotros p {
+    color: var(--espresso);
+}
+
+
+/* =================================
+   PIE DE PÁGINA
+================================= */
+
+footer {
+    background-color: var(--espresso);
+    color: var(--cream);
+    text-align: center;
+    padding: 45px 20px;
+}
+
+footer h2 {
+    font-family: Georgia, serif;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: var(--peach);
+}
+
+
+/* =================================
+   EFECTOS Y DETALLES
+================================= */
+
+::selection {
+    background-color: var(--mustard);
+    color: var(--espresso);
+}
+
+
+/* =================================
+   DISEÑO RESPONSIVE
+   ADAPTACIÓN A CELULARES
+================================= */
+
+@media (max-width: 650px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 380px;
+    }
+
+    .hero h2 {
+        font-size: 38px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .catalog {
+        padding: 60px 6%;
+    }
+
+    .catalog h2,
+    #nosotros h2 {
+        font-size: 30px;
+    }
+
+    #nosotros {
+        padding: 60px 8%;
+    }
+
+    .book-grid {
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(150px, 1fr)
+        );
+    }
+}
+
+
+/* BUSCADOR Y FILTROS */
+
+.catalog-filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 35px auto;
+    max-width: 750px;
+}
+
+.catalog-filters input,
+.catalog-filters select {
+    padding: 14px;
+    border: 1px solid var(--espresso);
+    border-radius: 3px;
+    background-color: var(--cream);
+    color: var(--espresso);
+    font-size: 14px;
+    outline: none;
+}
+
+.catalog-filters input {
+    flex: 1;
+}
+
+.catalog-filters input:focus,
+.catalog-filters select:focus {
+    border-color: var(--orange);
+}
+
+@media (max-width: 650px) {
+    .catalog-filters {
+        flex-direction: column;
+    }
+
+    .catalog-filters input,
+    .catalog-filters select {
+        width: 100%;
+    }
+}
