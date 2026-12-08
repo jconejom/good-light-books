@@ -301,3 +301,157 @@ footer p {
         width: 100%;
     }
 }
+
+
+/* =================================
+   TARJETAS EDITORIALES
+================================= */
+
+.book-card {
+    background-color: var(--cream);
+    border: 1px solid rgba(102, 61, 45, 0.12);
+    padding: 14px;
+    text-align: left;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(102, 61, 45, 0.12);
+}
+
+
+/* =================================
+   PORTADAS PROVISIONALES
+================================= */
+
+.book-cover {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    padding: 22px 15px;
+    margin-bottom: 18px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+
+    text-align: center;
+    color: var(--espresso);
+    background-color: var(--peach);
+
+    border: 1px solid rgba(102, 61, 45, 0.12);
+    transition: transform 0.4s ease;
+}
+
+.book-card:hover .book-cover {
+    transform: scale(1.02);
+}
+
+.cover-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.book-cover h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    line-height: 1.2;
+}
+
+.cover-author {
+    font-size: 11px;
+}
+
+
+/* COLORES INDIVIDUALES DE PORTADAS */
+
+.cover-1 {
+    background-color: var(--peach);
+}
+
+.cover-2 {
+    background-color: var(--mustard);
+}
+
+.cover-3 {
+    background-color: var(--espresso);
+    color: var(--cream);
+}
+
+.cover-4 {
+    background-color: #F2C5A5;
+}
+
+.cover-5 {
+    background-color: #E8DCA9;
+}
+
+
+/* =================================
+   INFORMACIÓN DEL LIBRO
+================================= */
+
+.book-info {
+    padding: 5px 3px;
+}
+
+.book-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 15px;
+}
+
+.book-category {
+    background-color: var(--mustard);
+    color: var(--espresso);
+    padding: 5px 8px;
+    font-size: 11px;
+}
+
+.book-condition {
+    border: 1px solid var(--espresso);
+    color: var(--espresso);
+    padding: 5px 8px;
+    font-size: 11px;
+}
+
+.book-title {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    margin-bottom: 7px;
+    color: var(--espresso);
+}
+
+.book-author {
+    font-size: 13px;
+    margin-bottom: 15px;
+    color: var(--espresso);
+}
+
+.book-price {
+    font-size: 19px;
+    font-weight: bold;
+    color: var(--orange);
+}
+
+.book-availability {
+    font-size: 12px;
+    margin-top: 10px;
+    color: var(--sage, #78816B);
+}
+
+
+/* =================================
+   SIN RESULTADOS
+================================= */
+
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    color: var(--espresso);
+}
