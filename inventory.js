@@ -16,6 +16,7 @@ const books = [
         price: 5000,
         condition: "Segunda mano",
         available: true,
+        description: "Una historia sobre la amistad, el amor y la importancia de ver más allá de lo evidente.",
         image: "https://placehold.co/400x550/FEE6D2/663D2D?text=El+Principito"
     },
     {
@@ -26,6 +27,7 @@ const books = [
         price: 6500,
         condition: "Nuevo",
         available: true,
+        description: "Una novela sobre las relaciones, las primeras impresiones y las convenciones sociales.",
         image: "https://placehold.co/400x550/DBC158/663D2D?text=Orgullo+y+Prejuicio"
     },
     {
@@ -36,6 +38,7 @@ const books = [
         price: 8000,
         condition: "Segunda mano",
         available: true,
+        description: "Una aventura fantástica sobre la amistad, el valor y el descubrimiento de un mundo mágico.",
         image: "https://placehold.co/400x550/FEE6D2/663D2D?text=Harry+Potter"
     },
     {
@@ -46,6 +49,7 @@ const books = [
         price: 7000,
         condition: "Nuevo",
         available: true,
+        description: "Una historia de amor, pasión y conflictos familiares en los páramos ingleses.",
         image: "https://placehold.co/400x550/DBC158/663D2D?text=Cumbres+Borrascosas"
     },
     {
@@ -56,6 +60,7 @@ const books = [
         price: 6000,
         condition: "Segunda mano",
         available: false,
+        description: "Una colección de misterios protagonizados por el famoso detective y su compañero Watson.",
         image: "https://placehold.co/400x550/FEE6D2/663D2D?text=Sherlock+Holmes"
     }
 ];
@@ -88,7 +93,7 @@ function displayBooks(bookArray) {
     bookList.innerHTML = bookArray.map(book => {
 
         return `
-            <article class="book-card">
+            <article class="book-card" data-book-id="${book.id}">
 
                 <div class="book-cover cover-${book.id}">
                     <span class="cover-label">
@@ -178,3 +183,87 @@ categoryFilter.addEventListener("change", filterBooks);
 // 6. MOSTRAR TODOS LOS LIBROS AL INICIAR
 
 displayBooks(books);
+
+
+/* =================================
+   DETALLES DEL LIBRO
+================================= */
+
+const bookDialog = document.getElementById("book-dialog");
+
+const bookDetailContent = document.getElementById("book-detail-content");
+
+const closeDialog = document.getElementById("close-dialog");
+
+
+// Detectar clics en las tarjetas
+bookList.addEventListener("click", function(event) {
+
+    const selectedCard = event.target.closest(".book-card");
+
+    if (!selectedCard) {
+        return;
+    }
+
+    const bookId = Number(selectedCard.dataset.bookId);
+
+    const selectedBook = books.find(book => {
+        return book.id === bookId;
+    });
+
+    if (!selectedBook) {
+        return;
+    }
+
+    // Construir la ficha del libro
+    bookDetailContent.innerHTML = `
+
+        <div class="detail-category">
+            ${selectedBook.category}
+        </div>
+
+        <h2>${selectedBook.title}</h2>
+
+        <p class="detail-author">
+            ${selectedBook.author}
+        </p>
+
+        <p class="detail-description">
+            ${selectedBook.description}
+        </p>
+
+        <p class="detail-condition">
+            Condición: ${selectedBook.condition}
+        </p>
+
+        <p class="detail-price">
+            ₡${selectedBook.price.toLocaleString("es-CR")}
+        </p>
+
+        <p class="detail-availability">
+            ${selectedBook.available ? "Disponible" : "Agotado"}
+        </p>
+
+    `;
+
+    // Abrir la ventana
+    bookDialog.showModal();
+
+});
+
+
+// Cerrar la ventana con el botón
+closeDialog.addEventListener("click", function() {
+    bookDialog.close();
+});
+
+
+// Cerrar al hacer clic fuera del contenido
+bookDialog.addEventListener("click", function(event) {
+
+    if (event.target === bookDialog) {
+        bookDialog.close();
+    }
+
+});
+
