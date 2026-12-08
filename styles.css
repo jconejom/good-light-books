@@ -72,21 +72,35 @@ nav a:hover {
    PORTADA PRINCIPAL
 ================================= */
 
+
 .hero {
-    min-height: 450px;
+    min-height: 540px;
+
+    background-image:
+        linear-gradient(
+            rgba(35, 20, 14, 0.65),
+            rgba(35, 20, 14, 0.65)
+        ),
+        url("assets/libreria-hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
     padding: 60px 20px;
-    background-color: var(--cream);
 }
+
+/* TEXTO DE LA PORTADA */
 
 .hero h2 {
     font-family: Georgia, serif;
     font-size: 55px;
-    color: var(--espresso);
+    color: #FFFDF8;
     margin-bottom: 20px;
 }
 
@@ -95,8 +109,21 @@ nav a:hover {
     line-height: 1.7;
     max-width: 500px;
     margin-bottom: 30px;
-    color: var(--espresso);
+    color: #FFFDF8;
 }
+
+/* BOTÓN */
+
+.hero .button {
+    background-color: #FF752E;
+    color: #FFFDF8;
+}
+
+.hero .button:hover {
+    background-color: #DBC158;
+    color: #663D2D;
+}
+
 
 
 /* =================================
