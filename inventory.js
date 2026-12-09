@@ -16,6 +16,7 @@ const books = [
         price: 5000,
         condition: "Segunda mano",
         available: true,
+        arrivalDate: "2026-12-01",
         description: "Una historia sobre la amistad, el amor y la importancia de ver más allá de lo evidente.",
         image: "https://placehold.co/400x550/FEE6D2/663D2D?text=El+Principito"
     },
@@ -27,6 +28,7 @@ const books = [
         price: 6500,
         condition: "Nuevo",
         available: true,
+        arrivalDate: "2026-12-09",
         description: "Una novela sobre las relaciones, las primeras impresiones y las convenciones sociales.",
         image: "https://placehold.co/400x550/DBC158/663D2D?text=Orgullo+y+Prejuicio"
     },
@@ -38,6 +40,7 @@ const books = [
         price: 8000,
         condition: "Segunda mano",
         available: true,
+        arrivalDate: "2026-12-05",
         description: "Una aventura fantástica sobre la amistad, el valor y el descubrimiento de un mundo mágico.",
         image: "https://placehold.co/400x550/FEE6D2/663D2D?text=Harry+Potter"
     },
@@ -49,6 +52,7 @@ const books = [
         price: 7000,
         condition: "Nuevo",
         available: true,
+        arrivalDate: "2026-12-01",
         description: "Una historia de amor, pasión y conflictos familiares en los páramos ingleses.",
         image: "https://placehold.co/400x550/DBC158/663D2D?text=Cumbres+Borrascosas"
     },
@@ -60,6 +64,7 @@ const books = [
         price: 6000,
         condition: "Segunda mano",
         available: false,
+        arrivalDate: "2026-12-08",
         description: "Una colección de misterios protagonizados por el famoso detective y su compañero Watson.",
         image: "https://placehold.co/400x550/FEE6D2/663D2D?text=Sherlock+Holmes"
     }
@@ -212,8 +217,19 @@ const bookDetailContent = document.getElementById("book-detail-content");
 const closeDialog = document.getElementById("close-dialog");
 
 
-// Detectar clics en las tarjetas
-bookList.addEventListener("click", function(event) {
+
+/* =================================
+   EVENTOS PARA ABRIR DETALLES
+================================= */
+
+// Obtener los contenedores
+const freshArrivalsContainer = document.getElementById(
+    "fresh-arrivals-list"
+);
+
+
+// Función reutilizable para abrir los detalles
+function handleBookCardClick(event) {
 
     const selectedCard = event.target.closest(".book-card");
 
@@ -231,7 +247,7 @@ bookList.addEventListener("click", function(event) {
         return;
     }
 
-    // Construir la ficha del libro
+    // Mostrar información del libro
     bookDetailContent.innerHTML = `
 
         <div class="detail-category">
@@ -262,10 +278,18 @@ bookList.addEventListener("click", function(event) {
 
     `;
 
-    // Abrir la ventana
     bookDialog.showModal();
+}
 
-});
+
+// Conectar ambos catálogos a la misma función
+bookList.addEventListener("click", handleBookCardClick);
+
+freshArrivalsContainer.addEventListener(
+    "click",
+    handleBookCardClick
+);
+
 
 
 // Cerrar la ventana con el botón
@@ -282,4 +306,71 @@ bookDialog.addEventListener("click", function(event) {
     }
 
 });
+
+
+/* =================================
+   FRESHLY ARRIVED
+================================= */
+
+function displayFreshArrivals() {
+
+    const freshArrivalsList = document.getElementById(
+        "fresh-arrivals-list"
+    );
+
+    // Ordenar libros por fecha, del más reciente al más antiguo
+    const recentBooks = [...books]
+        .sort((a, b) => {
+            return new Date(b.arrivalDate) - new Date(a.arrivalDate);
+        })
+        .slice(0, 3);
+
+    // Mostrar los tres libros más recientes
+    freshArrivalsList.innerHTML = recentBooks.map(book => {
+
+        return `
+            <article class="book-card" data-book-id="${book.id}">
+
+                <div class="book-cover cover-${book.id}">
+                    <span class="cover-label">
+                        GOOD LIGHT BOOKS
+                    </span>
+
+                    <h3>${book.title}</h3>
+
+                    <span class="cover-author">
+                        ${book.author}
+                    </span>
+                </div>
+
+                <div class="book-info">
+
+                    <span class="book-condition">
+                        ${book.condition}
+                    </span>
+
+                    <h3 class="book-title">
+                        ${book.title}
+                    </h3>
+
+                    <p class="book-author">
+                        ${book.author}
+                    </p>
+
+                    <p class="book-price">
+                        ₡${book.price.toLocaleString("es-CR")}
+                    </p>
+
+                </div>
+
+            </article>
+        `;
+
+    }).join("");
+}
+
+
+// Ejecutar la función
+displayFreshArrivals();
+
 
