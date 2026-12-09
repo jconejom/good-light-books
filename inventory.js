@@ -75,6 +75,7 @@ const searchInput = document.getElementById("search-input");
 
 const categoryFilter = document.getElementById("category-filter");
 
+const conditionFilter = document.getElementById("condition-filter");
 
 // 3. MOSTRAR LIBROS
 
@@ -148,23 +149,36 @@ function displayBooks(bookArray) {
 
 // 4. BUSCAR Y FILTRAR LIBROS
 
+
 function filterBooks() {
 
     const searchText = searchInput.value.toLowerCase();
 
     const selectedCategory = categoryFilter.value;
 
+    const selectedCondition = conditionFilter.value;
+
     const filteredBooks = books.filter(book => {
 
+        // Comprobar título o autor
         const matchesSearch =
             book.title.toLowerCase().includes(searchText) ||
             book.author.toLowerCase().includes(searchText);
 
+        // Comprobar categoría
         const matchesCategory =
             selectedCategory === "all" ||
             book.category === selectedCategory;
 
-        return matchesSearch && matchesCategory;
+        // Comprobar condición
+        const matchesCondition =
+            selectedCondition === "all" ||
+            book.condition === selectedCondition;
+
+        // Todas las condiciones deben cumplirse
+        return matchesSearch &&
+               matchesCategory &&
+               matchesCondition;
 
     });
 
@@ -173,12 +187,14 @@ function filterBooks() {
 }
 
 
+
 // 5. DETECTAR ACCIONES DEL USUARIO
 
 searchInput.addEventListener("input", filterBooks);
 
 categoryFilter.addEventListener("change", filterBooks);
 
+conditionFilter.addEventListener("change", filterBooks);
 
 // 6. MOSTRAR TODOS LOS LIBROS AL INICIAR
 
