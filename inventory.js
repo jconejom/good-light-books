@@ -16,6 +16,7 @@ const books = [
         price: 5000,
         condition: "Segunda mano",
         available: true,
+        isFeatured: true,
         arrivalDate: "2026-12-01",
         description: "Una historia sobre la amistad, el amor y la importancia de ver más allá de lo evidente.",
         image: "https://placehold.co/400x550/FEE6D2/663D2D?text=El+Principito"
@@ -28,6 +29,7 @@ const books = [
         price: 6500,
         condition: "Nuevo",
         available: true,
+        isFeatured: true,
         arrivalDate: "2026-12-09",
         description: "Una novela sobre las relaciones, las primeras impresiones y las convenciones sociales.",
         image: "https://placehold.co/400x550/DBC158/663D2D?text=Orgullo+y+Prejuicio"
@@ -40,6 +42,7 @@ const books = [
         price: 8000,
         condition: "Segunda mano",
         available: true,
+        isFeatured: false,
         arrivalDate: "2026-12-05",
         description: "Una aventura fantástica sobre la amistad, el valor y el descubrimiento de un mundo mágico.",
         image: "https://placehold.co/400x550/FEE6D2/663D2D?text=Harry+Potter"
@@ -52,6 +55,7 @@ const books = [
         price: 7000,
         condition: "Nuevo",
         available: true,
+        isFeatured: true,
         arrivalDate: "2026-12-01",
         description: "Una historia de amor, pasión y conflictos familiares en los páramos ingleses.",
         image: "https://placehold.co/400x550/DBC158/663D2D?text=Cumbres+Borrascosas"
@@ -64,6 +68,7 @@ const books = [
         price: 6000,
         condition: "Segunda mano",
         available: false,
+        isFeatured: false,
         arrivalDate: "2026-12-08",
         description: "Una colección de misterios protagonizados por el famoso detective y su compañero Watson.",
         image: "https://placehold.co/400x550/FEE6D2/663D2D?text=Sherlock+Holmes"
@@ -226,6 +231,14 @@ const closeDialog = document.getElementById("close-dialog");
 const freshArrivalsContainer = document.getElementById(
     "fresh-arrivals-list"
 );
+// Contenedor de libros recomendados
+const goodFindsContainer = document.getElementById(
+    "good-finds-list"
+);
+
+// Botones del carrusel
+const carouselPrev = document.getElementById("carousel-prev");
+const carouselNext = document.getElementById("carousel-next");
 
 
 // Función reutilizable para abrir los detalles
@@ -372,5 +385,113 @@ function displayFreshArrivals() {
 
 // Ejecutar la función
 displayFreshArrivals();
+
+/* =================================
+   THE GOOD FINDS
+================================= */
+
+function displayGoodFinds() {
+
+    // Seleccionar solamente libros recomendados
+    const featuredBooks = books.filter(book => {
+        return book.isFeatured === true;
+    });
+
+    // Mostrar las tarjetas
+    if (featuredBooks.length === 0) {
+        goodFindsContainer.innerHTML = `
+            <p>No hay recomendaciones disponibles.</p>
+        `;
+        return;
+    }
+
+    goodFindsContainer.innerHTML = featuredBooks.map(book => {
+
+        return `
+            <article class="book-card" data-book-id="${book.id}">
+
+                <div class="book-cover cover-${book.id}">
+
+                    <span class="cover-label">
+                        GOOD LIGHT BOOKS
+                    </span>
+
+                    <h3>${book.title}</h3>
+
+                    <span class="cover-author">
+                        ${book.author}
+                    </span>
+
+                </div>
+
+                <div class="book-info">
+
+                    <div class="book-tags">
+
+                        <span class="book-category">
+                            ${book.category}
+                        </span>
+
+                        <span class="book-condition">
+                            ${book.condition}
+                        </span>
+
+                    </div>
+
+                    <h3 class="book-title">
+                        ${book.title}
+                    </h3>
+
+                    <p class="book-author">
+                        ${book.author}
+                    </p>
+
+                    <p class="book-price">
+                        ₡${book.price.toLocaleString("es-CR")}
+                    </p>
+
+                    <p class="book-availability">
+                        ${book.available ? "Disponible" : "Agotado"}
+                    </p>
+
+                </div>
+
+            </article>
+        `;
+
+    }).join("");
+}
+
+
+// Ejecutar la función
+displayGoodFinds();
+
+
+// Abrir los detalles utilizando la ventana modal existente
+goodFindsContainer.addEventListener(
+    "click",
+    handleBookCardClick
+);
+
+
+// Navegación del carrusel
+carouselPrev.addEventListener("click", function() {
+
+    goodFindsContainer.scrollBy({
+        left: -300,
+        behavior: "smooth"
+    });
+
+});
+
+
+carouselNext.addEventListener("click", function() {
+
+    goodFindsContainer.scrollBy({
+        left: 300,
+        behavior: "smooth"
+    });
+
+});
 
 

@@ -734,3 +734,77 @@ footer p {
 }
 
 
+/* =================================
+   THE GOOD FINDS - CARRUSEL
+================================= */
+
+.good-finds {
+    background-color: #F6F2E9;
+    padding: 80px 7%;
+}
+
+.carousel-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+.book-carousel {
+    display: flex;
+    flex: 1;
+    gap: 25px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 10px 5px 20px;
+}
+
+.book-carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.book-carousel .book-card {
+    flex: 0 0 280px;
+    scroll-snap-align: start;
+}
+
+.carousel-arrow {
+    background-color: #663D2D;
+    color: #FFFDF8;
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.carousel-arrow:hover {
+    background-color: #A65F49;
+}
+
+@media (max-width: 600px) {
+
+    .good-finds {
+        padding: 55px 20px;
+    }
+
+    .carousel-container {
+        gap: 10px;
+    }
+
+    .book-carousel .book-card {
+        flex: 0 0 230px;
+    }
+
+    .carousel-arrow {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+
