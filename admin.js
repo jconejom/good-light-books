@@ -47,13 +47,60 @@ function displayAdminBooks() {
         bookCard.appendChild(condition);
         bookCard.appendChild(availability);
 
+        // Crear botón para eliminar el libro
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Eliminar";
+        deleteButton.classList.add("delete-book-btn");
+
+        // Guardar el ID del libro en el botón
+        deleteButton.dataset.bookId = book.id;
+
+        // Agregar el botón a la tarjeta
+        bookCard.appendChild(deleteButton);
+
         // Agregar la tarjeta al inventario
         adminBookList.appendChild(bookCard);
 
     });
 }
-// Mostrar los libros guardados al cargar la página
-displayAdminBooks();
+    // Mostrar los libros guardados al cargar la página
+    displayAdminBooks();
+    // Detectar cuando se presiona el botón Eliminar
+    adminBookList.addEventListener("click", function(event) {
+
+        // Comprobar si se presionó el botón Eliminar
+        const deleteButton = event.target.closest(".delete-book-btn");
+
+        if (!deleteButton) {
+            return;
+        }
+
+        // Obtener el ID del libro
+        const bookId = Number(deleteButton.dataset.bookId);
+
+        // Buscar la posición del libro en el arreglo
+        const bookIndex = adminBooks.findIndex(function(book) {
+            return book.id === bookId;
+        });
+
+        // Confirmar antes de eliminar
+        const confirmation = confirm("¿Estás segura de que deseas eliminar este libro?");
+
+        if (!confirmation) {
+            return;
+        }
+
+        // Eliminar el libro del arreglo
+        adminBooks.splice(bookIndex, 1);
+
+        // Actualizar localStorage
+        localStorage.setItem("adminBooks", JSON.stringify(adminBooks));
+
+        // Actualizar la lista visual
+        displayAdminBooks();
+
+    });
 
 // Obtener el formulario
 const bookForm = document.getElementById("book-form");
